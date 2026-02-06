@@ -1,0 +1,27 @@
+<h2>Support · Users</h2>
+<p>Read-only Übersicht (Support/Admin).</p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>E-Mail</th>
+    <th>Rolle</th>
+    <th>Verified</th>
+    <th>Plan</th>
+    <th>Abo bis</th>
+    <th>Created</th>
+    <th>Updated</th>
+  </tr>
+  {% for u in users %}
+    <tr>
+      <td>{{ u[0] }}</td>
+      <td>{{ u[1] }}</td>
+      <td>{{ "yes" if u[2] else "no" }}</td>
+      <td>{{ u[3] }}</td>
+      <td>{{ u[4] }}</td>
+      <td>{{ u[5] }}</td>
+      <td>{{ u[6] }}</td>
+    </tr>
+  {% endfor %}
+</table>
+
+<p style="margin-top:12px;"><a href="/">← zurück</a> · <a href="/logout">Logout</a></p>

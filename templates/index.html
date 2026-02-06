@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TEMTO – Kunden-Dashboard</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:24px;color:#111}
+    .row{display:flex;gap:16px;flex-wrap:wrap}
+    .card{border:1px solid #ddd;border-radius:12px;padding:16px;min-width:280px;flex:1;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    h1{margin:0 0 12px 0;font-size:22px}
+    h2{margin:0 0 10px 0;font-size:16px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+    .pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid #ccc;font-size:12px}
+    .muted{color:#666}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    a{color:#0b57d0;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .footer{margin-top:18px;font-size:12px;color:#666}
+    code{background:#f6f6f6;padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>TEMTO Kunden-Dashboard</h1>
+    <div class="muted">Server: {{ status.server_time }}</div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>Status</h2>
+      <div><span class="pill">Mode: {{ status.mode|upper }}</span></div>
+      <div style="margin-top:10px">
+        <div><b>Datenquelle:</b> {{ status.data_provider }}</div>
+        <div><b>Execution:</b> {{ status.execution }}</div>
+        <div><b>Stop-Loss:</b> REQUIRED</div>
+        <div class="muted" style="margin-top:8px">
+          Journal: {{ "OK" if status.journal_exists else "nicht gefunden" }} ·
+          Audit: {{ "OK" if status.audit_exists else "nicht gefunden" }}
+        </div>
+      </div>
+      <div class="footer">
+        Hinweis: TEMTO liefert Signale. Keine Anlageberatung. Keine Trades durch TEMTO.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Letzte Signale (Journal)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Zeit</th><th>Coin</th><th>Event</th><th>Preis</th><th>Signal-ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in journal %}
+          <tr>
+            <td>{{ r.get("time","") }}</td>
+            <td>{{ r.get("ticker","") }}</td>
+            <td><b>{{ r.get("event","") }}</b></td>
+            <td>{{ r.get("price","") }}</td>
+            <td class="muted">{{ r.get("signal_id","") }}</td>
+          </tr>
+          {% endfor %}
+          {% if journal|length == 0 %}
+          <tr><td colspan="5" class="muted">Keine Signale gefunden. (Journal fehlt oder ist leer.)</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+      <div class="footer"><a href="/history">Historie öffnen</a></div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:16px">
+    <div class="card">
+      <h2>Router-Audit (letzte Entscheidungen)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Zeit</th><th>Coin</th><th>Event</th><th>Decision</th><th>Reason</th><th>Signal-ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in audit %}
+          <tr>
+            <td>{{ a.get("time_utc","") }}</td>
+            <td>{{ a.get("ticker","") }}</td>
+            <td><b>{{ a.get("event","") }}</b></td>
+            <td>{{ a.get("decision","") }}</td>
+            <td class="muted">{{ a.get("reason","") }}</td>
+            <td class="muted">{{ a.get("signal_id","") }}</td>
+          </tr>
+          {% endfor %}
+          {% if audit|length == 0 %}
+          <tr><td colspan="6" class="muted">Kein Audit gefunden. (signal_audit.jsonl fehlt oder ist leer.)</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+      <div class="footer">
+        API: <code>/api/signals</code> · <code>/api/status</code> · <code>/api/audit</code>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

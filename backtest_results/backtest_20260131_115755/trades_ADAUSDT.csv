@@ -1,0 +1,2 @@
+side,entry_time_ms,exit_time_ms,entry_price,exit_price,pnl_pct,reason
+LONG,1769770799999,1769831999999,0.3237000000,0.3184000000,-1.717319,MACD_EXIT_60

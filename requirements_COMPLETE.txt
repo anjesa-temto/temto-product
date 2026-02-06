@@ -1,0 +1,25 @@
+# Core Web Framework
+Flask>=3.0.0
+Werkzeug>=2.2
+waitress>=2.1.2
+
+# HTTP Requests
+requests>=2.31.0
+
+# Security & Auth
+cryptography>=41
+
+# Database & Cache (optional)
+redis>=5.0
+
+# Environment
+python-dotenv>=1.0
+
+# Payment (optional)
+stripe>=10.0
+
+# Monitoring
+prometheus-client>=0.20
+
+# Optional: Better console output
+colorama>=0.4.6

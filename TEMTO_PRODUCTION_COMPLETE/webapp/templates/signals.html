@@ -1,0 +1,74 @@
+<h2>Signale</h2>
+
+<form method="get" action="/signals" style="padding:10px;border:1px solid #e7e7e7;background:#fafafa;margin:12px 0;">
+  <div>
+    Suche (Titel/Text/Symbol):<br>
+    <input name="q" value="{{ q or '' }}" style="width:320px;">
+  </div>
+  <div style="margin-top:8px;">
+    Tag:<br>
+    <input name="tag" value="{{ tag or '' }}" placeholder="z.B. breakout" style="width:220px;">
+  </div>
+  <div style="margin-top:8px;">
+    Exchange: <input name="exchange" value="{{ exchange or '' }}" style="width:140px;">
+    Symbol: <input name="symbol" value="{{ symbol or '' }}" style="width:120px;">
+    Direction:
+    <select name="direction">
+      <option value="" {% if not direction %}selected{% endif %}>-</option>
+      <option value="long" {% if direction=='long' %}selected{% endif %}>long</option>
+      <option value="short" {% if direction=='short' %}selected{% endif %}>short</option>
+    </select>
+    Timeframe: <input name="timeframe" value="{{ timeframe or '' }}" placeholder="1h/4h/1d" style="width:80px;">
+  </div>
+  <button style="margin-top:10px;">Filtern</button>
+  <a href="/signals" style="margin-left:10px;">Reset</a>
+</form>
+
+{% if top_tags and top_tags|length > 0 %}
+  <div style="padding:10px;border:1px solid #cfe4ff;background:#f3f8ff;margin:12px 0;">
+    <b>Top Tags:</b>
+    {% for t,c in top_tags %}
+      <a href="/signals?tag={{ t }}" style="margin-right:8px;">#{{ t }}</a>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if limit and limit > 0 %}
+  <div style="padding:10px;border:1px solid #ffe8a3;background:#fffaf0;margin:14px 0;">
+    Free-Plan Limit: Du siehst die letzten <b>{{ limit }}</b> veröffentlichten Signale.<br>
+    Upgrade auf <b>Pro</b> für vollen Zugriff.
+  </div>
+{% endif %}
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>Neu?</th>
+    <th>Titel</th>
+    <th>Market</th>
+    <th>Direction</th>
+    <th>Timeframe</th>
+    <th>Confidence</th>
+    <th>Tags</th>
+    <th>Published</th>
+  </tr>
+  {% for s in signals %}
+    <tr>
+      <td>{% if s[0] in unread_ids %}<b>NEW</b>{% else %}-{% endif %}</td>
+      <td><a href="/signals/{{ s[0] }}">{{ s[1] }}</a></td>
+      <td>{{ (s[2] or "-") }} {{ (s[3] or "") }}</td>
+      <td>{{ s[4] or "-" }}</td>
+      <td>{{ s[5] or "-" }}</td>
+      <td>{{ s[6] or "-" }}</td>
+      <td>
+        {% if s[8] %}
+          {% for t in s[8].split(',') %}
+            <a href="/signals?tag={{ t|trim }}" style="margin-right:6px;">#{{ t|trim }}</a>
+          {% endfor %}
+        {% else %}-{% endif %}
+      </td>
+      <td>{{ s[7] or "-" }}</td>
+    </tr>
+  {% endfor %}
+</table>
+
+<p style="margin-top:12px;"><a href="/">← zurück</a></p>

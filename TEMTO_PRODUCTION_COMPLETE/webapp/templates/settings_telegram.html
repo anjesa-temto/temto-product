@@ -1,0 +1,15 @@
+<h2>Telegram Benachrichtigungen</h2>
+{% if not telegram_enabled %}
+<div style="padding:10px;border:1px solid #ffb3b3;background:#fff4f4;">
+Telegram ist serverseitig deaktiviert. Setze <code>TELEGRAM_BOT_TOKEN</code>.
+</div>
+{% endif %}
+<form method="post">
+  <div>Chat ID<br><input name="chat_id" value="{{ chat_id }}"></div>
+  <div>
+    <label><input type="radio" name="enabled" value="1" {% if enabled %}checked{% endif %}> AN</label>
+    <label><input type="radio" name="enabled" value="0" {% if not enabled %}checked{% endif %}> AUS</label>
+  </div>
+  <button>Speichern</button>
+</form>
+<p><a href="/">← zurück</a></p>

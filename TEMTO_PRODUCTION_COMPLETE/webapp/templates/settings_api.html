@@ -1,0 +1,80 @@
+<h2>API-Key Einstellungen (Pionex)</h2>
+<p>User: <b>{{ user }}</b> · Plan: <b>{{ plan }}</b> · Abo bis: <b>{{ expires }}</b></p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for cat, msg in messages %}
+      {% set bg = "#fafafa" %}
+      {% set br = "#eee" %}
+      {% if cat == "ok" %}{% set bg = "#f3fff5" %}{% set br = "#c7f0d0" %}{% endif %}
+      {% if cat == "fail" %}{% set bg = "#fff4f4" %}{% set br = "#ffb3b3" %}{% endif %}
+      <div style="padding:10px;margin:8px 0;border:1px solid {{ br }};background:{{ bg }};">
+        <b>{{ cat }}</b>: {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div style="padding:10px;border:1px solid #cfe4ff;background:#f3f8ff;margin:14px 0;">
+  <b>Hinweis:</b> TEMTO führt keine Trades aus. Wir speichern nur deinen Key für spätere Nutzung durch dich (z. B. externe Automationen).
+</div>
+
+<hr>
+<h3>Status</h3>
+<p>
+  Gespeichert:
+  {% if status.saved %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #c7f0d0;background:#f3fff5;">🟢 JA</span>
+  {% else %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #ffe8a3;background:#fffaf0;">🟡 NEIN</span>
+  {% endif %}
+  <br>
+  Letztes Update: <b>{{ status.updated_at or "-" }}</b><br>
+  Validation:
+  {% if status.validation_status == "valid" %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #c7f0d0;background:#f3fff5;">🟢 valid</span>
+  {% elif status.validation_status == "invalid" %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #ffb3b3;background:#fff4f4;">🔴 invalid</span>
+  {% elif status.validation_status == "not_validated" %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #cfe4ff;background:#f3f8ff;">🔵 not_validated</span>
+  {% else %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #ddd;background:#fafafa;">{{ status.validation_status }}</span>
+  {% endif %}
+  {% if status.validated_at %}<span style="color:#666;font-size:13px;">({{ status.validated_at }})</span>{% endif %}
+</p>
+
+<p>
+  Speicherung: <b>{{ security_level }}</b>
+  {% if not cred_secret_set %}
+    <br><span style="color:#b00;"><b>Empfohlen:</b> Setze <code>TEMTO_CRED_SECRET</code>, damit Keys verschlüsselt gespeichert werden.</span>
+  {% endif %}
+</p>
+
+<hr>
+<h3>API Key speichern</h3>
+<form method="post">
+  <div style="margin:8px 0;">API Key<br><input name="api_key" required></div>
+  <div style="margin:8px 0;">API Secret<br><input name="api_secret" required></div>
+  <button>Speichern</button>
+</form>
+
+<form method="post" action="/settings/api/validate" style="margin-top:10px;display:inline-block;">
+  <button>Validieren (lokal)</button>
+</form>
+
+<form method="post" action="/settings/api/delete" style="margin-top:10px;display:inline-block;margin-left:8px;">
+  <button {% if not status.saved %}disabled{% endif %}>API-Daten löschen</button>
+</form>
+
+<hr>
+<h3>Security / Compliance Hinweise (Pflicht)</h3>
+<ul>
+  <li><b>Withdrawals (Auszahlungen) deaktivieren</b> für API-Keys.</li>
+  <li><b>IP-Whitelist aktivieren</b>, sobald ihr auf Server deployt (nur eure Server-IP erlauben).</li>
+  <li>Nutze <b>separaten API-Key</b> nur für TEMTO.</li>
+  <li>Wenn du nur Signale nutzt: <b>kein Trading-Permission</b> vergeben.</li>
+  <li>Wenn du später Auto-Execution willst (optional): nur <b>Trade</b>, nie Withdrawal.</li>
+  <li>Passwort + 2FA beim Exchange aktivieren.</li>
+</ul>
+
+<p><a href="/">← zurück</a></p>

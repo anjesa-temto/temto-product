@@ -1,0 +1,66 @@
+<h1>TEMTO Dashboard</h1>
+<p>User: <b>{{ user }}</b> · Rolle: <b>{{ role }}</b> · Verified: <b>{{ "yes" if email_verified else "no" }}</b></p>
+<p>Plan: <b>{{ plan }}</b> · Abo bis: <b>{{ expires }}</b></p>
+<p>Limits: Historie <b>{{ limits.history }}</b> · API <b>{{ limits.api }}</b></p>
+
+<div style="padding:10px;border:1px solid #cfe4ff;background:#f3f8ff;margin:14px 0;">
+  <b>Wichtig:</b> TEMTO gibt ausschließlich Signale. Keine Trades, keine Orders, keine Auto-Ausführung. Keine Anlageberatung.
+</div>
+
+<hr>
+<h3>Pionex API (optional)</h3>
+<p>
+  Status:
+  {% if cred.saved %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #c7f0d0;background:#f3fff5;">🟢 Gespeichert</span>
+    <span style="color:#666;font-size:13px;">(Update: {{ cred.updated_at }})</span>
+  {% else %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #ffe8a3;background:#fffaf0;">🟡 Nicht konfiguriert</span>
+  {% endif %}
+</p>
+<p>
+  Validation:
+  {% if cred.validation_status == "valid" %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #c7f0d0;background:#f3fff5;">🟢 valid</span>
+  {% elif cred.validation_status == "invalid" %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #ffb3b3;background:#fff4f4;">🔴 invalid</span>
+  {% elif cred.validation_status == "not_validated" %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #cfe4ff;background:#f3f8ff;">🔵 not_validated</span>
+  {% else %}
+    <span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #ddd;background:#fafafa;">{{ cred.validation_status }}</span>
+  {% endif %}
+  {% if cred.validated_at %}<span style="color:#666;font-size:13px;">({{ cred.validated_at }})</span>{% endif %}
+</p>
+
+<p>
+  Speicherung: <b>{{ security_level }}</b>
+  {% if security_level == "weak" %}
+    <span style="color:#b00;"><b>Empfohlen:</b> ENV <code>TEMTO_CRED_SECRET</code> setzen.</span>
+  {% endif %}
+</p>
+
+<p><a href="/settings/api">API-Key Einstellungen öffnen</a> · <a href="/settings/notifications">Notifications</a> · <a href="/settings/telegram">Telegram</a> · <a href="/billing">Billing / Abo</a> · <a href="/signals">Signale</a></p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <hr>
+    {% for cat, msg in messages %}
+      <div style="padding:10px;margin:8px 0;border:1px solid #eee;background:#fafafa;">
+        <b>{{ cat }}</b>: {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<hr>
+{% if is_support %}
+  <p><a href="/support/users">Support · User Übersicht</a></p>
+{% endif %}
+
+{% if is_admin %}
+  <p>
+    <a href="/admin">Admin</a> ·
+    <a href="/admin/api-status">API-Key Status Übersicht</a>
+  </p>
+{% endif %}
+<p><a href="/logout">Logout</a></p>

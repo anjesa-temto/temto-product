@@ -1,0 +1,4 @@
+2026-01-27 21:42:12,885 INFO   root: Logging initialized
+2026-01-27 22:14:28,104 INFO   root: Logging initialized
+2026-01-27 22:35:40,235 INFO   root: Logging initialized
+2026-01-27 22:35:40,426 WARNING cryptovision_temto.backtest.runner: SAFE-STUB backtest_coin(BTCUSDT) called. No trades generated.

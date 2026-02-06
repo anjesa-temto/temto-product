@@ -1,0 +1,40 @@
+<h2>Login</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for cat, msg in messages %}
+      {% set bg = "#fafafa" %}
+      {% set br = "#eee" %}
+      {% if cat == "ok" %}{% set bg = "#f3fff5" %}{% set br = "#c7f0d0" %}{% endif %}
+      {% if cat == "fail" %}{% set bg = "#fff4f4" %}{% set br = "#ffb3b3" %}{% endif %}
+      <div style="padding:10px;border:1px solid {{ br }};background:{{ bg }};margin-bottom:12px;">
+        <b>{{ cat }}</b>: {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="post">
+  <div style="margin:8px 0;">E-Mail<br><input name="email" type="email" required></div>
+  <div style="margin:8px 0;">Passwort<br><input name="password" type="password" required></div>
+  <button>Login</button>
+</form>
+
+<p style="margin-top:10px;">
+  <a href="/forgot-password">Passwort vergessen?</a>
+</p>
+
+{% if open_registration %}
+  <hr>
+  <p><a href="/register">Neu? Account erstellen</a></p>
+  <form method="post" action="/resend-verification">
+    <div style="margin:8px 0;">Verifikationslink erneut senden (E-Mail)<br><input name="email" type="email" required></div>
+    <button>Verifikationslink senden</button>
+  </form>
+{% endif %}
+
+<hr>
+<p style="color:#666;font-size:13px;">
+  Lokal-Test: Auto-Admin wird beim ersten Start erzeugt.<br>
+  Admin-E-Mail: <b>{{ admin_email }}</b> · Standard-Passwort: <b>admin</b>
+</p>

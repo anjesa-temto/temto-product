@@ -1,0 +1,105 @@
+<h2>Admin · Signale</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for cat, msg in messages %}
+      {% set bg = "#fafafa" %}
+      {% set br = "#eee" %}
+      {% if cat == "ok" %}{% set bg = "#f3fff5" %}{% set br = "#c7f0d0" %}{% endif %}
+      {% if cat == "fail" %}{% set bg = "#fff4f4" %}{% set br = "#ffb3b3" %}{% endif %}
+      <div style="padding:10px;margin:8px 0;border:1px solid {{ br }};background:{{ bg }};">
+        <b>{{ cat }}</b>: {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<hr>
+<h3>Neues Signal</h3>
+<form method="post">
+  <input type="hidden" name="action" value="create">
+  <div>Titel<br><input name="title" style="width:520px;" required></div>
+  <div>Text<br><textarea name="body" rows="6" style="width:520px;" required></textarea></div>
+  <div>Exchange<br><input name="exchange" placeholder="Pionex/Binance/..." style="width:220px;"></div>
+  <div>Symbol<br><input name="symbol" placeholder="BTC/USDT" style="width:220px;"></div>
+  <div>Direction<br>
+    <select name="direction">
+      <option value="">-</option>
+      <option value="long">long</option>
+      <option value="short">short</option>
+    </select>
+  </div>
+  <div>Timeframe<br><input name="timeframe" placeholder="15m/1h/4h/1d" style="width:120px;"></div>
+  <div>Confidence (0-100)<br><input name="confidence" value="50" style="width:80px;"></div>
+  <div>Tags (comma separated)<br><input name="tags" placeholder="breakout, scalp, btc" style="width:320px;"></div>
+  <div>Status<br>
+    <select name="status">
+      <option value="draft">draft</option>
+      <option value="published">published</option>
+      <option value="archived">archived</option>
+    </select>
+  </div>
+  <button>Erstellen</button>
+</form>
+
+<hr>
+<h3>Alle Signale</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>ID</th><th>Titel</th><th>Status</th><th>Market</th><th>Dir</th><th>TF</th><th>Conf</th><th>Tags</th><th>Created</th><th>Published</th><th>Updated</th><th>By</th><th>Aktionen</th>
+  </tr>
+  {% for s in signals %}
+    <tr>
+      <td>{{ s[0] }}</td>
+      <td>{{ s[1] }}</td>
+      <td>{{ s[2] }}</td>
+      <td>{{ (s[3] or "-") }} {{ (s[4] or "") }}</td>
+      <td>{{ s[5] or "-" }}</td>
+      <td>{{ s[6] or "-" }}</td>
+      <td>{{ s[7] }}</td>
+      <td>{{ s[12] or '-' }}</td>
+      <td>{{ s[8] }}</td>
+      <td>{{ s[9] or "-" }}</td>
+      <td>{{ s[10] }}</td>
+      <td>{{ s[11] or "-" }}</td>
+      <td>
+        <details>
+          <summary>Edit</summary>
+          <form method="post">
+            <input type="hidden" name="action" value="update">
+            <input type="hidden" name="id" value="{{ s[0] }}">
+            <div>Titel<br><input name="title" value="{{ s[1] }}" style="width:420px;"></div>
+            <div>Text<br><textarea name="body" rows="5" style="width:420px;"></textarea></div>
+            <div>Exchange<br><input name="exchange" value="{{ s[3] or '' }}"></div>
+            <div>Symbol<br><input name="symbol" value="{{ s[4] or '' }}"></div>
+            <div>Direction<br>
+              <select name="direction">
+                <option value="" {% if not s[5] %}selected{% endif %}>-</option>
+                <option value="long" {% if s[5]=='long' %}selected{% endif %}>long</option>
+                <option value="short" {% if s[5]=='short' %}selected{% endif %}>short</option>
+              </select>
+            </div>
+            <div>Timeframe<br><input name="timeframe" value="{{ s[6] or '' }}"></div>
+            <div>Confidence<br><input name="confidence" value="{{ s[7] }}"></div>
+            <div>Tags<br><input name="tags" value="{{ s[12] or '' }}" style="width:320px;"></div>
+            <div>Status<br>
+              <select name="status">
+                <option value="draft" {% if s[2]=='draft' %}selected{% endif %}>draft</option>
+                <option value="published" {% if s[2]=='published' %}selected{% endif %}>published</option>
+                <option value="archived" {% if s[2]=='archived' %}selected{% endif %}>archived</option>
+              </select>
+            </div>
+            <button>Speichern</button>
+          </form>
+          <form method="post" onsubmit="return confirm('Wirklich löschen?');">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id" value="{{ s[0] }}">
+            <button>Löschen</button>
+          </form>
+        </details>
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+
+<p style="margin-top:12px;"><a href="/">← zurück</a></p>

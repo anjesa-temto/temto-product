@@ -1,0 +1,23 @@
+<h2>{{ s[1] }}</h2>
+<p style="color:#666;">
+  {% if s[9] %}Published: <b>{{ s[9] }}</b>{% endif %}
+</p>
+
+<div style="padding:10px;border:1px solid #e7e7e7;background:#fafafa;">
+  <p><b>Exchange:</b> {{ s[3] or "-" }}</p>
+  <p><b>Symbol:</b> {{ s[4] or "-" }}</p>
+  <p><b>Direction:</b> {{ s[5] or "-" }}</p>
+  <p><b>Timeframe:</b> {{ s[6] or "-" }}</p>
+  <p><b>Confidence:</b> {{ s[7] or "-" }}</p>
+  <p><b>Tags:</b> {% if s[10] %}{% for t in s[10].split(',') %}<a href="/signals?tag={{ t|trim }}" style="margin-right:6px;">#{{ t|trim }}</a>{% endfor %}{% else %}-{% endif %}</p>
+</div>
+
+<hr>
+<div style="white-space:pre-wrap;line-height:1.4;">{{ s[2] }}</div>
+
+<hr>
+<div style="padding:10px;border:1px solid #cfe4ff;background:#f3f8ff;">
+  <b>Compliance:</b> TEMTO liefert nur Signale. Keine Orders, kein Trading durch TEMTO.
+</div>
+
+<p style="margin-top:12px;"><a href="/signals">← zurück zu Signalen</a></p>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TEMTO – Signal-Historie</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:24px;color:#111}
+    h1{margin:0 0 12px 0;font-size:20px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+    .muted{color:#666}
+    a{color:#0b57d0;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>Signal-Historie (letzte {{ limit }})</h1>
+    <div class="muted">Mode: {{ status.mode|upper }} · {{ status.server_time }}</div>
+  </div>
+
+  <div class="muted" style="margin-bottom:10px">
+    <a href="/">← zurück</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Zeit</th><th>Coin</th><th>Event</th><th>Preis</th><th>Position</th><th>Signal-ID</th><th>Candle Close</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in journal %}
+      <tr>
+        <td>{{ r.get("time","") }}</td>
+        <td>{{ r.get("ticker","") }}</td>
+        <td><b>{{ r.get("event","") }}</b></td>
+        <td>{{ r.get("price","") }}</td>
+        <td class="muted">{{ r.get("pos","") }}</td>
+        <td class="muted">{{ r.get("signal_id","") }}</td>
+        <td class="muted">{{ r.get("candle_close_time_utc","") }}</td>
+      </tr>
+      {% endfor %}
+      {% if journal|length == 0 %}
+      <tr><td colspan="7" class="muted">Keine Einträge.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</body>
+</html>

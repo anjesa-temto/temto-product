@@ -1,0 +1,37 @@
+<h2>Benachrichtigungen</h2>
+<p>Steuere, ob du E-Mail-Alerts bei neuen veröffentlichten Signalen bekommst.</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for cat, msg in messages %}
+      {% set bg = "#fafafa" %}
+      {% set br = "#eee" %}
+      {% if cat == "ok" %}{% set bg = "#f3fff5" %}{% set br = "#c7f0d0" %}{% endif %}
+      {% if cat == "fail" %}{% set bg = "#fff4f4" %}{% set br = "#ffb3b3" %}{% endif %}
+      <div style="padding:10px;margin:8px 0;border:1px solid {{ br }};background:{{ bg }};">
+        <b>{{ cat }}</b>: {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="post">
+  <div style="padding:10px;border:1px solid #e7e7e7;background:#fafafa;">
+    <label>
+      <input type="radio" name="email_enabled" value="1" {% if email_enabled %}checked{% endif %}>
+      E-Mail Benachrichtigungen AN
+    </label><br>
+    <label>
+      <input type="radio" name="email_enabled" value="0" {% if not email_enabled %}checked{% endif %}>
+      E-Mail Benachrichtigungen AUS
+    </label>
+  </div>
+  <button style="margin-top:10px;">Speichern</button>
+</form>
+
+<hr>
+<div style="padding:10px;border:1px solid #cfe4ff;background:#f3f8ff;">
+  <b>Hinweis:</b> Wenn SMTP nicht konfiguriert ist, wird der E-Mail-Text im Server-Log ausgegeben (Dev-Fallback).
+</div>
+
+<p style="margin-top:12px;"><a href="/">← zurück</a></p>

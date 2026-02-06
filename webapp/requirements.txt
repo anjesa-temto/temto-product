@@ -1,0 +1,9 @@
+Flask>=2.2
+Werkzeug>=2.2
+cryptography>=41
+gunicorn>=21.2
+redis>=5.0
+python-dotenv>=1.0
+stripe>=10.0
+prometheus-client>=0.20
+requests>=2.31

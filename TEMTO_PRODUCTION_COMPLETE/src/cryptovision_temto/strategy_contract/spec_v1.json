@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "strategy_id": "temto_rsi_threshold_sltp_v1",
+  "exchange": "binance",
+  "market": "spot",
+  "signal_model": {
+    "entry_timeframe": "15m",
+    "filter_timeframe": "1h",
+    "rsi_method": "wilder",
+    "rsi_len": 11,
+    "entry_mode": "THRESHOLD_CONFIRM",
+    "rules": {
+      "long_entry": "RSI_15m <= baseLong60 AND RSI_1h <= baseLong240",
+      "exit": "SL/TP only (intrabar HL), SL-first if both hit in same candle"
+    }
+  },
+  "execution": {
+    "entry_price_ref": "15m_close",
+    "exit_price_ref": "stop_or_target_level",
+    "order_type": "MARKET",
+    "fee_mode": "TAKER",
+    "slippage_bps": 2
+  },
+  "position": {
+    "side_mode": "LONG_ONLY",
+    "one_position_per_symbol": true
+  },
+  "params": {
+    "per_symbol": {
+      "baseLong60": "coin_overrides.bLong60 or baseLong60",
+      "baseLong240": "coin_overrides.bLong240 or baseLong240",
+      "sl_pct": "coin_overrides.sl_pct or sl",
+      "tp_pct": "coin_overrides.tp_pct or tp"
+    }
+  },
+  "invariants": [
+    "SHORT disabled by design (Spot parity).",
+    "Signals evaluated on closed 15m candles, using latest available 1h RSI value at or before 15m timestamp.",
+    "Stops/targets evaluated intrabar using 15m High/Low; if both hit same candle => SL_FIRST."
+  ]
+}

@@ -1,0 +1,2 @@
+side,entry_time_ms,exit_time_ms,entry_price,exit_price,pnl_pct,reason
+LONG,1769770799999,1769849999999,1.7502000000,1.6994442000,-2.980000,SL(2.90%)

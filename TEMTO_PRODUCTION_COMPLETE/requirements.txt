@@ -1,0 +1,2 @@
+# GUI (TKinter ist standard in Python)
+# Keine zusätzlichen Requirements!

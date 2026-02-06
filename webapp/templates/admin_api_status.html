@@ -1,0 +1,36 @@
+<h2>Admin · API-Key Status Übersicht (Pionex)</h2>
+<p>Admin Account: <b>{{ admin_email }}</b></p>
+<p style="color:#666;font-size:13px;">Keine Secrets, keine Fragmente – nur Status/Metadaten.</p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>User</th>
+    <th>Plan</th>
+    <th>Abo bis</th>
+    <th>API Status</th>
+    <th>Updated</th>
+    <th>Validated</th>
+  </tr>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.email }}</td>
+      <td>{{ u.plan }}</td>
+      <td>{{ u.expires }}</td>
+      <td>
+        {% if u.api_status == "valid" %}
+          🟢 valid
+        {% elif u.api_status == "invalid" %}
+          🔴 invalid
+        {% elif u.api_status == "not_validated" %}
+          🔵 not_validated
+        {% else %}
+          🟡 not_configured
+        {% endif %}
+      </td>
+      <td>{{ u.updated_at or "-" }}</td>
+      <td>{{ u.validated_at or "-" }}</td>
+    </tr>
+  {% endfor %}
+</table>
+
+<p style="margin-top:12px;"><a href="/admin">← zurück</a> · <a href="/logout">Logout</a></p>

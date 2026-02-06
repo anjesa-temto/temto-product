@@ -1,0 +1,123 @@
+<h2>Admin</h2>
+<p>Admin Account: <b>{{ admin_email }}</b></p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for cat, msg in messages %}
+      {% set bg = "#fafafa" %}
+      {% set br = "#eee" %}
+      {% if cat == "ok" %}{% set bg = "#f3fff5" %}{% set br = "#c7f0d0" %}{% endif %}
+      {% if cat == "fail" %}{% set bg = "#fff4f4" %}{% set br = "#ffb3b3" %}{% endif %}
+      <div style="padding:10px;margin:8px 0;border:1px solid {{ br }};background:{{ bg }};">
+        <b>{{ cat }}</b>: {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<hr>
+<h3>User erstellen</h3>
+<form method="post">
+  <input type="hidden" name="action" value="create">
+  <div>E-Mail<br><input name="email" required></div>
+  <div>Passwort<br><input name="password" type="password" required></div>
+  <div>Rolle<br>
+    <select name="role">
+      <option value="user">user</option>
+      <option value="support">support</option>
+      <option value="admin">admin</option>
+    </select>
+  </div>
+  <div>E-Mail verifiziert?<br>
+    <select name="email_verified">
+      <option value="0">nein</option>
+      <option value="1">ja</option>
+    </select>
+  </div>
+  <div>Plan<br>
+    <select name="plan">
+      <option value="free">free</option>
+      <option value="pro">pro</option>
+      <option value="admin">admin</option>
+    </select>
+  </div>
+  <div>Laufzeit (Tage)<br><input name="days" value="30"></div>
+  <button>Erstellen</button>
+</form>
+
+<hr>
+<h3>User verwalten</h3>
+<p><a href="/admin/api-status">API-Key Status Übersicht</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>E-Mail</th>
+    <th>Rolle</th>
+    <th>Verified</th>
+    <th>Plan</th>
+    <th>Abo bis</th>
+    <th>Created</th>
+    <th>Updated</th>
+    <th>Aktionen</th>
+  </tr>
+  {% for u in users %}
+    <tr>
+      <td>{{ u[0] }}</td>
+      <td>{{ u[1] }}</td>
+      <td>{{ "yes" if u[2] else "no" }}</td>
+      <td>{{ u[3] }}</td>
+      <td>{{ u[4] }}</td>
+      <td>{{ u[5] }}</td>
+      <td>{{ u[6] }}</td>
+      <td>
+        <form method="post" style="display:inline-block;">
+          <input type="hidden" name="action" value="update_subscription">
+          <input type="hidden" name="email" value="{{ u[0] }}">
+          <select name="plan">
+            <option value="free">free</option>
+            <option value="pro">pro</option>
+            <option value="admin">admin</option>
+          </select>
+          <input name="days" value="30" style="width:60px;">
+          <button>Abo</button>
+        </form>
+
+        <form method="post" style="display:inline-block;">
+          <input type="hidden" name="action" value="set_role">
+          <input type="hidden" name="email" value="{{ u[0] }}">
+          <select name="role">
+            <option value="user">user</option>
+            <option value="support">support</option>
+            <option value="admin">admin</option>
+          </select>
+          <button>Rolle</button>
+        </form>
+
+        <form method="post" style="display:inline-block;">
+          <input type="hidden" name="action" value="set_verified">
+          <input type="hidden" name="email" value="{{ u[0] }}">
+          <select name="email_verified">
+            <option value="0">no</option>
+            <option value="1">yes</option>
+          </select>
+          <button>Verify</button>
+        </form>
+
+        <form method="post" style="display:inline-block;">
+          <input type="hidden" name="action" value="reset_password">
+          <input type="hidden" name="email" value="{{ u[0] }}">
+          <input name="password" placeholder="new pw" style="width:90px;">
+          <button>PW</button>
+        </form>
+
+        <form method="post" style="display:inline-block;">
+          <input type="hidden" name="action" value="delete_user">
+          <input type="hidden" name="email" value="{{ u[0] }}">
+          <button>Löschen</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+
+<p style="margin-top:12px;"><a href="/">← zurück</a> · <a href="/logout">Logout</a></p>

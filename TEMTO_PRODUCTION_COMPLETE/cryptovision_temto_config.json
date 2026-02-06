@@ -1,0 +1,847 @@
+{
+  "refresh_interval": 60,
+  "rest_fallback_interval": 5,
+  "ui_price_interval_ms": 200,
+  "rest_price_poll_s": 5,
+  "max_workers": 16,
+  "sound_enabled": true,
+  "sound_cooldown_minutes": 10,
+  "kill_switch": false,
+  "signal_cooldown_minutes": 60,
+  "journal_file": "events_journal.csv",
+  "window_maximize_on_open": false,
+  "start_from_utc": "2024-12-04 00:00:00",
+  "mode": "paper",
+  "paper_mode": true,
+  "paper_start_balance_usdt": 1000.0,
+  "paper_trade_usdt": 50.0,
+  "paper_fee_rate": 0.0004,
+  "allow_live_trading": false,
+  "use_adaptive_rsi": false,
+  "adaptive_strength": 10.0,
+  "rsi_len": 14,
+  "macd_fast": 12,
+  "macd_slow": 26,
+  "macd_signal": 9,
+  "atr_len": 14,
+  "atr_sma_len": 200,
+  "use_atr_sl": false,
+  "atr_sl_factor": 1.2,
+  "use_atr_tp": false,
+  "atr_tp_factor": 2.0,
+  "kline_limit_1h": 500,
+  "kline_limit_4h": 500,
+  "chart_show_signal_text": true,
+  "chart_max_signal_labels": 35,
+  "chart_show_ema": true,
+  "table_show_rsi_colors": true,
+  "chart_show_rsi": false,
+  "chart_show_macd": false,
+  "pionex_futures": {
+    "enabled": false,
+    "cooldown_seconds": 5,
+    "send_on": {
+      "LONG": true,
+      "SHORT": true,
+      "EXIT_LONG": true,
+      "EXIT_SHORT": true
+    }
+  },
+  "pionex_futures_bots": {
+    "ADAUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "APTUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "ARBUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "AVAXUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "BCHUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "BNBUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "BTCUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "DOGEUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "DOTUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "ETHUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "HBARUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "INJUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "LINKUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "LTCUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "MATICUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "NEARUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "OPUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "SHIBUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "SOLUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "SUIUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "TONUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "TRXUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "UNIUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "XLMUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    },
+    "XRPUSDT": {
+      "enabled": false,
+      "url": "",
+      "signal_type": ""
+    }
+  },
+  "coin_overrides": {
+    "ADAUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.9,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "APTUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.8,
+      "tp_pct": 6.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "ARBUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.15,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "AVAXUSDT": {
+      "baseLong60": 43.5,
+      "baseLong240": 43.5,
+      "baseShort60": 56.5,
+      "baseShort240": 56.5,
+      "sl_pct": 4.55,
+      "tp_pct": 8.25,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.6,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 43.5,
+      "bLong240": 43.5,
+      "bShort60": 56.5,
+      "bShort240": 56.5
+    },
+    "BCHUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.8,
+      "tp_pct": 6.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "BNBUSDT": {
+      "baseLong60": 40.5,
+      "baseLong240": 40.5,
+      "baseShort60": 59.5,
+      "baseShort240": 59.5,
+      "sl_pct": 2.8,
+      "tp_pct": 6.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.0,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 40.5,
+      "bLong240": 40.5,
+      "bShort60": 59.5,
+      "bShort240": 59.5
+    },
+    "BTCUSDT": {
+      "baseLong60": 40.5,
+      "baseLong240": 40.5,
+      "baseShort60": 59.5,
+      "baseShort240": 59.5,
+      "sl_pct": 2.2,
+      "tp_pct": 5.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.0,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 40.5,
+      "bLong240": 40.5,
+      "bShort60": 59.5,
+      "bShort240": 59.5
+    },
+    "DOGEUSDT": {
+      "baseLong60": 43.5,
+      "baseLong240": 43.5,
+      "baseShort60": 56.5,
+      "baseShort240": 56.5,
+      "sl_pct": 3.3,
+      "tp_pct": 7.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.8,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 43.5,
+      "bLong240": 43.5,
+      "bShort60": 56.5,
+      "bShort240": 56.5
+    },
+    "DOTUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.3,
+      "tp_pct": 7.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "ETHUSDT": {
+      "baseLong60": 40.5,
+      "baseLong240": 40.5,
+      "baseShort60": 59.5,
+      "baseShort240": 59.5,
+      "sl_pct": 2.8,
+      "tp_pct": 6.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.1,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 40.5,
+      "bLong240": 40.5,
+      "bShort60": 59.5,
+      "bShort240": 59.5
+    },
+    "HBARUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.15,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "INJUSDT": {
+      "baseLong60": 43.5,
+      "baseLong240": 43.5,
+      "baseShort60": 56.5,
+      "baseShort240": 56.5,
+      "sl_pct": 3.8,
+      "tp_pct": 7.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.6,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 43.5,
+      "bLong240": 43.5,
+      "bShort60": 56.5,
+      "bShort240": 56.5
+    },
+    "LINKUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.8,
+      "tp_pct": 7.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "LTCUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.8,
+      "tp_pct": 6.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "MATICUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.9,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "NEARUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.3,
+      "tp_pct": 7.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "OPUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.15,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "SHIBUSDT": {
+      "baseLong60": 43.5,
+      "baseLong240": 43.5,
+      "baseShort60": 56.5,
+      "baseShort240": 56.5,
+      "sl_pct": 3.8,
+      "tp_pct": 7.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.8,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 43.5,
+      "bLong240": 43.5,
+      "bShort60": 56.5,
+      "bShort240": 56.5
+    },
+    "SOLUSDT": {
+      "baseLong60": 43.5,
+      "baseLong240": 43.5,
+      "baseShort60": 56.5,
+      "baseShort240": 56.5,
+      "sl_pct": 4.3,
+      "tp_pct": 9.0,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.5,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 43.5,
+      "bLong240": 43.5,
+      "bShort60": 56.5,
+      "bShort240": 56.5
+    },
+    "SUIUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.65,
+      "tp_pct": 7.25,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "TONUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.3,
+      "tp_pct": 7.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "TRXUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.9,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "UNIUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 3.15,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "XLMUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.8,
+      "tp_pct": 6.5,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    },
+    "XRPUSDT": {
+      "baseLong60": 42.0,
+      "baseLong240": 42.0,
+      "baseShort60": 58.0,
+      "baseShort240": 58.0,
+      "sl_pct": 2.9,
+      "tp_pct": 6.75,
+      "use_ema200_filter": true,
+      "use_macd_filter": false,
+      "use_atr_sl": true,
+      "atr_sl_factor": 2.3,
+      "partial_exit_rsi": 52.0,
+      "partial_exit_frac": 0.5,
+      "be_trigger_pct": 2.0,
+      "be_fee_buffer_pct": 0.1,
+      "required_signals": 1,
+      "bLong60": 42.0,
+      "bLong240": 42.0,
+      "bShort60": 58.0,
+      "bShort240": 58.0
+    }
+  },
+  "use_coin_overrides": true,
+  "coins": {
+    "BTCUSDT": {
+      "name": "Bitcoin",
+      "enabled": true
+    },
+    "ETHUSDT": {
+      "name": "Ethereum",
+      "enabled": false
+    },
+    "SOLUSDT": {
+      "name": "Solana",
+      "enabled": true
+    },
+    "XRPUSDT": {
+      "name": "XRP",
+      "enabled": true
+    },
+    "ADAUSDT": {
+      "name": "Cardano",
+      "enabled": true
+    },
+    "AVAXUSDT": {
+      "name": "Avalanche",
+      "enabled": true
+    },
+    "XLMUSDT": {
+      "name": "Stellar",
+      "enabled": false
+    },
+    "SUIUSDT": {
+      "name": "Sui",
+      "enabled": true
+    },
+    "ARBUSDT": {
+      "name": "Arbitrum",
+      "enabled": true
+    },
+    "HBARUSDT": {
+      "name": "Hedera",
+      "enabled": true
+    },
+    "BNBUSDT": {
+      "name": "BNB",
+      "enabled": false
+    },
+    "DOGEUSDT": {
+      "name": "Dogecoin",
+      "enabled": false
+    },
+    "DOTUSDT": {
+      "name": "Polkadot",
+      "enabled": false
+    },
+    "LINKUSDT": {
+      "name": "Chainlink",
+      "enabled": false
+    },
+    "LTCUSDT": {
+      "name": "Litecoin",
+      "enabled": false
+    },
+    "TRXUSDT": {
+      "name": "TRON",
+      "enabled": true
+    },
+    "BCHUSDT": {
+      "name": "BitcoinCash",
+      "enabled": false
+    },
+    "UNIUSDT": {
+      "name": "Uniswap",
+      "enabled": false
+    },
+    "OPUSDT": {
+      "name": "Optimism",
+      "enabled": false
+    },
+    "APTUSDT": {
+      "name": "Aptos",
+      "enabled": true
+    },
+    "NEARUSDT": {
+      "name": "NEAR",
+      "enabled": false
+    },
+    "INJUSDT": {
+      "name": "Injective",
+      "enabled": false
+    },
+    "MATICUSDT": {
+      "name": "Polygon",
+      "enabled": false
+    },
+    "TONUSDT": {
+      "name": "Toncoin",
+      "enabled": false
+    },
+    "SHIBUSDT": {
+      "name": "Shiba Inu",
+      "enabled": false
+    }
+  },
+  "ui_sash_top_x": 1515,
+  "ui_sash_left_y0": 65,
+  "ui_sash_left_y1": 346,
+  "ui_sash_right_y0": 523,
+  "aggression_profile": "Aggressiv",
+  "leverage": 3.0,
+  "chart_ma_mode": "SMA",
+  "chart_ma_periods": [
+    7,
+    25,
+    99
+  ],
+  "chart_show_volume": false,
+  "chart_timeframe": "15m",
+  "kline_limit_15m": 800,
+  "chart_ma_enabled_periods": [
+    7,
+    25,
+    99
+  ],
+  "profiles": {
+    "Aggressiv": {
+      "rsi_offset60": 5,
+      "rsi_offset240": 5,
+      "leverage": 3,
+      "paper_trade_usdt": 100
+    },
+    "Normal": {
+      "rsi_offset60": 0,
+      "rsi_offset240": 0,
+      "leverage": 2,
+      "paper_trade_usdt": 75
+    },
+    "Konservativ": {
+      "rsi_offset60": -5,
+      "rsi_offset240": -5,
+      "leverage": 1,
+      "paper_trade_usdt": 50
+    }
+  }
+}
